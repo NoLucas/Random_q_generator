@@ -1,3 +1,98 @@
+This API is for korean student
+
+
+# Random Quiz Generator (quiz-api)
+
+A simple API server that provides random quiz questions, built entirely with pure Java without any external frameworks or libraries.
+
+This learning project uses only `com.sun.net.httpserver.HttpServer`, which is included in the Java standard library. It is designed to help beginners understand how an HTTP server works without using frameworks such as Spring.
+
+## File Structure
+
+* `Question.java`
+  A data class that stores information about a single question, including its ID, question text, answer, and explanation.
+  The `toJson()` method converts the object into a JSON-formatted string.
+
+* `QuestionBank.java`
+  A repository class that stores multiple `Question` objects in a list.
+  It can select one random question using `pickRandom()` or return the entire question list using `all()`.
+
+* `QuizServer.java`
+  The entry point of the program containing the `main` method.
+  It starts an HTTP server on port `8080` and returns quiz data in JSON format depending on the requested URL path.
+  The server includes five sample questions.
+
+## How to Run
+
+### 1. Compile
+
+```bash
+javac -d . Question.java QuestionBank.java QuizServer.java
+```
+
+Because the files are declared as part of the `quizapi` package, a `quizapi/` directory will be created in the current directory. The compiled `.class` files will be stored inside it.
+
+### 2. Run
+
+```bash
+java quizapi.QuizServer
+```
+
+When the server starts successfully, the following message will appear:
+
+```text
+Server started: http://localhost:8080  (Press Ctrl+C to stop)
+```
+
+## API Usage
+
+While the server is running, open the following URLs in a web browser or send requests using `curl`.
+
+### GET `http://localhost:8080/`
+
+Displays a simple guide explaining how to use the API.
+
+### GET `http://localhost:8080/random`
+
+Randomly selects one of the stored questions and returns it in JSON format.
+
+Example:
+
+```json
+{"id":1,"question":"...","answer":"...","explanation":"..."}
+```
+
+### GET `http://localhost:8080/all`
+
+Returns all stored questions as a JSON array.
+
+Example:
+
+```json
+[
+  {"id":1,"question":"...","answer":"...","explanation":"..."},
+  {"id":2,"question":"...","answer":"...","explanation":"..."}
+]
+```
+
+## Notes
+
+* The question data is hardcoded inside the `sampleQuestions()` method in `QuizServer.java`.
+  To add or modify questions, edit the following section inside the method:
+
+```java
+list.add(new Question(...));
+```
+
+* JSON strings are created manually without using external JSON libraries such as Gson or Jackson.
+  See the `Question.toJson()` method for the JSON conversion logic.
+
+* Compiled `.class` files are excluded from Git tracking through the `.gitignore` file.
+
+
+
+-------------------------------------------------------------------------------------
+
 # Random Quiz Generator (quiz-api)
 
 순수 자바(외부 프레임워크/라이브러리 없이)로 만든 간단한 랜덤 퀴즈 문제 제공 API 서버입니다.
